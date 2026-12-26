@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: forms-ai
+  config:
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:.env[.properties]
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  mvc:
+    problemdetails:
+      enabled: false
+
+server:
+  port: ${PORT:5000}
+  shutdown: graceful
+  error:
+    whitelabel:
+      enabled: false
+
+app:
+  environment: ${APP_ENV:${NODE_ENV:development}}
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:3000}
+  frontend-dist-directory: ${FRONTEND_DIST_DIRECTORY:}
+  trust-proxy: ${TRUST_PROXY:false}
+  session-ttl-hours: ${SESSION_TTL_HOURS:168}
+  token-encryption-key: ${TOKEN_ENCRYPTION_KEY:}
+  database:
+    url: ${DATABASE_URL:}
+    ssl: ${DATABASE_SSL:false}
+    max-connections: ${DATABASE_MAX_CONNECTIONS:10}
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:5000/auth/google/callback}
+  ai:
+    provider: ${AI_PROVIDER:}
+    bedrock-api-key: ${BEDROCK_API_KEY:}
+    bedrock-region: ${BEDROCK_REGION:ap-south-1}
+    bedrock-models: ${BEDROCK_MODELS:zai.glm-5}

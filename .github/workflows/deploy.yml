@@ -1,0 +1,115 @@
+name: Deploy to Azure App Service
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-service-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  JAVA_VERSION: '17'
+  NODE_VERSION: '24'
+  PACKAGE_NAME: forms-ai-release
+  AZURE_WEBAPP_NAME: Forms-AI
+
+jobs:
+  build:
+    name: Build and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build backend
+        working-directory: backend
+        run: sh mvnw --batch-mode clean package
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Assemble deployment package
+        run: |
+          mkdir -p release/frontend
+          cp backend/target/forms-ai.jar release/app.jar
+          cp -r frontend/dist release/frontend/dist
+          cd release
+          zip -qr "../${PACKAGE_NAME}.zip" .
+
+      - name: Upload deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGE_NAME }}
+          path: ${{ env.PACKAGE_NAME }}.zip
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to App Service
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_TO_AZURE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download deployment package
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.PACKAGE_NAME }}
+
+      - name: Sign in to Azure with OpenID Connect
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_8F6069E22A934DBFB024F195C0C1DED7 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_C9C0B7C5E210458BB74002B2900586BC }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_6E819B53724E453B9970C45DF8F5443E }}
+
+      - name: Deploy package
+        id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          slot-name: Production
+          package: ${{ env.PACKAGE_NAME }}.zip
+
+      - name: Publish deployment summary
+        run: |
+          {
+            echo "### Deployed to Azure App Service"
+            echo ""
+            echo "Web App: \`${AZURE_WEBAPP_NAME}\`"
+            echo ""
+            echo "Commit: \`${GITHUB_SHA}\`"
+            echo ""
+            echo "URL: ${{ steps.deploy.outputs.webapp-url }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Sign out of Azure
+        if: always()
+        run: az logout || true

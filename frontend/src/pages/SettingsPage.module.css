@@ -1,0 +1,119 @@
+.page {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.content {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-gutter) calc(var(--space-xl) + env(safe-area-inset-bottom));
+}
+
+.back {
+  margin-bottom: var(--space-lg);
+}
+
+.title {
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-headline-lg);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-lg);
+}
+
+.tabs {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.375rem;
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab {
+  position: relative;
+  min-height: 2.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  text-align: left;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.tab:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.tab:focus-visible {
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.panel {
+  min-width: 0;
+  animation: fade-in var(--duration-base) var(--ease-standard) both;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .content {
+    padding: var(--space-lg) var(--space-gutter-mobile) calc(var(--space-xl) + env(safe-area-inset-bottom));
+  }
+
+  .back {
+    margin-bottom: var(--space-md);
+  }
+
+  .title {
+    margin-bottom: var(--space-md);
+    font-size: var(--text-headline-lg-mobile);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+
+  .tabs {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tab {
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}

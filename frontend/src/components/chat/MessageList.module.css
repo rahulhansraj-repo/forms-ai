@@ -1,0 +1,121 @@
+.scroller {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.scroller:focus {
+  outline: none;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-gutter) var(--space-lg);
+}
+
+.older {
+  display: flex;
+  justify-content: center;
+  min-height: 1.5rem;
+  color: var(--color-text-muted);
+}
+
+.user {
+  display: flex;
+  justify-content: flex-end;
+  animation: rise-in var(--duration-base) var(--ease-standard) both;
+}
+
+.userBubble {
+  max-width: min(85%, 34rem);
+  padding: 0.75rem 1.05rem;
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-xs) var(--radius-lg);
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assistant {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  animation: rise-in var(--duration-slow) var(--ease-standard) both;
+}
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 4px;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.assistantBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 auto;
+  gap: 0.75rem;
+  min-width: 0;
+  padding-top: 0.4rem;
+}
+
+.assistantText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+.thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: 0.5rem;
+  color: var(--color-text-muted);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: pulse-dot 1.2s var(--ease-standard) infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (max-width: 600px) {
+  .column {
+    padding: var(--space-lg) var(--space-gutter-mobile) var(--space-md);
+    gap: 1.25rem;
+  }
+
+  .assistant {
+    gap: var(--space-sm);
+  }
+
+  .userBubble {
+    max-width: 92%;
+  }
+}

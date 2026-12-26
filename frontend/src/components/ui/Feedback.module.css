@@ -1,0 +1,117 @@
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-md);
+  color: var(--color-text-muted);
+  animation: fade-in var(--duration-slow) var(--ease-standard) both;
+}
+
+.fullscreen {
+  min-height: 100dvh;
+}
+
+.loadingRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  animation: rise-in var(--duration-slow) var(--ease-standard) both;
+}
+
+.title {
+  font-size: var(--text-headline-md);
+  font-weight: 700;
+}
+
+.description {
+  color: var(--color-text-muted);
+}
+
+.inlineError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  padding: 0.7rem var(--space-md);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-weight: 700;
+  animation: rise-in var(--duration-base) var(--ease-standard) both;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-label-lg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.viewport {
+  position: fixed;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  max-width: calc(100vw - 2rem);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 26rem;
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  animation: rise-in var(--duration-base) var(--ease-standard) both;
+}
+
+.dismiss {
+  color: var(--color-on-inverse);
+}
+
+.dismiss:hover:not(:disabled) {
+  background: rgba(128, 128, 128, 0.2);
+  color: var(--color-on-inverse);
+}
+
+@media (max-width: 600px) {
+  .viewport {
+    left: var(--space-md);
+    align-items: stretch;
+  }
+
+  .toast {
+    max-width: none;
+  }
+}

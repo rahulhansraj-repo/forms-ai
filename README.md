@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="Forms AI" width="100%">
-</p>
+<h1 align="center">Forms AI</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Backend-Spring_Boot_3.5-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Backend: Spring Boot 3.5">

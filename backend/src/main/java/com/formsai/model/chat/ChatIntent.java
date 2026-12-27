@@ -1,0 +1,16 @@
+package com.formsai.model.chat;
+
+public enum ChatIntent {
+    NORMAL_CHAT,
+    CREATE_FORM,
+    SUGGEST_QUESTIONS,
+    ACCEPT_SUGGESTIONS,
+    MODIFY_FORM,
+    REGENERATE_FORM,
+    CREATE_GOOGLE_FORM,
+    CLARIFICATION_REQUIRED,
+    CREATE_SHEET,
+    MODIFY_SHEET,
+    READ_SHEET,
+    LINK_SHEET
+}

@@ -3,9 +3,12 @@ package com.formsai.config;
 import com.fasterxml.jackson.databind.cfg.CoercionAction;
 import com.fasterxml.jackson.databind.cfg.CoercionInputShape;
 import com.fasterxml.jackson.databind.type.LogicalType;
-import com.formsai.auth.AuthInterceptor;
-import com.formsai.auth.CurrentUserResolver;
-import com.formsai.common.Json;
+import com.formsai.security.ApiRoutes;
+import com.formsai.security.AuthInterceptor;
+import com.formsai.security.CurrentUserResolver;
+import com.formsai.security.OriginGuard;
+import com.formsai.security.RateLimitInterceptor;
+import com.formsai.util.Json;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -28,9 +31,6 @@ import org.springframework.web.servlet.resource.PathResourceResolver;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
-    static final List<String> API_PREFIXES =
-            List.of("/auth", "/conversations", "/drafts", "/integrations", "/google-forms", "/sheets");
-
     private final AppProperties properties;
     private final OriginGuard originGuard;
     private final AuthInterceptor authInterceptor;
@@ -50,7 +50,7 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(originGuard);
         registry.addInterceptor(authInterceptor)
-                .addPathPatterns(API_PREFIXES.stream().map(prefix -> prefix + "/**").toList())
+                .addPathPatterns(ApiRoutes.patterns())
                 .excludePathPatterns("/auth/signup", "/auth/login", "/auth/logout");
         registry.addInterceptor(rateLimitInterceptor);
     }
@@ -115,14 +115,10 @@ public class WebConfig implements WebMvcConfigurer {
         @Override
         protected Resource getResource(String resourcePath, Resource location) throws IOException {
             Resource resource = super.getResource(resourcePath, location);
-            if (resource != null || isApiPath("/" + resourcePath)) {
+            if (resource != null || ApiRoutes.contains("/" + resourcePath)) {
                 return resource;
             }
             return location.createRelative("index.html");
-        }
-
-        private boolean isApiPath(String path) {
-            return API_PREFIXES.stream().anyMatch(prefix -> path.equals(prefix) || path.startsWith(prefix + "/"));
         }
     }
 }
